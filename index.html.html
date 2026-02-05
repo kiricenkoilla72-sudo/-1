@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #0f0f0f, #1a001a);
+    color: #ff4d6d;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+p {
+    margin: 0 0 8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="text"></div>
+
+<script>
+const phrase = "Я тебя люблю";
+const total = 1000;
+
+// тайминги под "человека"
+const writeDelay = 50;   // задержка между абзацами
+const scrollDelay = 0;  // пауза перед началом скролла
+const scrollDuration = 2; // длительность плавного скролла
+
+let written = 0;
+const container = document.getElementById("text");
+
+function smoothScrollToBottom(duration) {
+    const start = window.scrollY;
+    const end = document.body.scrollHeight - window.innerHeight;
+    const startTime = performance.now();
+
+    function animate(time) {
+        const elapsed = time - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // easing — как у человека (не линейно)
+        const ease = progress < 0.5
+            ? 2 * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+        window.scrollTo(0, start + (end - start) * ease);
+
+        if (progress < 1) requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+}
+
+function typeLine() {
+    if (written >= total) return;
+
+    const p = document.createElement("p");
+    p.textContent = phrase;
+    container.appendChild(p);
+
+    written++;
+
+    setTimeout(() => {
+        smoothScrollToBottom(scrollDuration);
+    }, scrollDelay);
+
+    setTimeout(typeLine, writeDelay);
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
